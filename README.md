@@ -1,4 +1,4 @@
-# SLT Traffic Observatory
+# ISP Traffic Observatory
 
 A Python-based network measurement application for investigating destination-dependent HTTP/HTTPS throughput and latency behavior on an Sri Lankan internet connection.
 
