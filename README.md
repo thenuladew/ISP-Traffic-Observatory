@@ -1,6 +1,6 @@
 # SLT Traffic Observatory
 
-A Windows-based Python network measurement application for investigating destination-dependent HTTP/HTTPS throughput and latency behavior on an SLT-Mobitel Fibre connection.
+A Python-based network measurement application for investigating destination-dependent HTTP/HTTPS throughput and latency behavior on an Sri Lankan internet connection.
 
 > **Research Notice:** This project strictly observes, measures, and documents network behavior using standard HTTP/HTTPS requests and DNS queries. It does not implement or support restriction-bypass mechanisms (no VPNs, header spoofing, SNI spoofing, DNS tunnelling, or proxy chaining).
 
