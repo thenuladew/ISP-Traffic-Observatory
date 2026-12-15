@@ -1,0 +1,3 @@
+protocol,size_bucket,duration_bucket,time_window_utc,stratum_status,comparative_cohort,destinations_count,runs_count,median_steady_mbps,min_steady_mbps,max_steady_mbps
+HTTPS,350KB_TO_1MB,GT_10S,2026-12-15_H04,MATCHED_STRATUM,INTL_DOMAIN_OVERSEAS,1,2,0.417,0.2688,0.5652
+HTTPS,350KB_TO_1MB,GT_10S,2026-12-15_H04,MATCHED_STRATUM,INTL_OR_CDN_LOCAL_CMB_POP,1,3,0.3426,0.3021,0.3665

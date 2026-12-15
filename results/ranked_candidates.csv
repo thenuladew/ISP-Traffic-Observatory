@@ -1,0 +1,5 @@
+target_name,category,provider,candidate_status,total_runs,qualified_runs,incomplete_runs,error_runs,above_limit_runs,median_steady_mbps,mean_steady_mbps,min_steady_mbps,max_steady_mbps,initial_host,final_hosts,resolved_ips,redirects_observed
+ovh_proof_10mb,Cloud infrastructure,OVH,NEEDS_MORE_DATA,3,2,0,0,0,0.417,0.417,0.2688,0.5652,proof.ovh.net,proof.ovh.net,141.95.207.211,0
+cloudflare_speed_3mb,Cloud infrastructure,Cloudflare,AT_OR_BELOW_LIMIT,3,3,0,0,0,0.3426,0.3371,0.3021,0.3665,speed.cloudflare.com,speed.cloudflare.com,162.159.140.220,0
+cloudflare_3mb,Cloud infrastructure,Unknown,UNSTABLE_OR_INCOMPLETE,4,0,0,2,0,,,,,speed.cloudflare.com,speed.cloudflare.com,162.159.140.220 | 172.66.0.218 | 2606:4700:7::da,0
+cloudflare_3mb_retry,Cloud infrastructure,Unknown,UNSTABLE_OR_INCOMPLETE,2,0,2,1,0,,,,,speed.cloudflare.com,speed.cloudflare.com,162.159.140.220,0

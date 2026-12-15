@@ -1,0 +1,603 @@
+targets:
+- name: cloudflare_speed_3mb
+  url: https://speed.cloudflare.com/__down?bytes=3000000
+  category: Cloud infrastructure
+  provider: Cloudflare
+  endpoint_type: independent_speedtest
+  expected_size_bytes: 3000000
+  max_bytes: 3000000
+  notes: Cloudflare public measurement endpoint (3 MB bounded)
+  enabled: true
+- name: tele2_speedtest_10mb
+  url: https://speedtest.tele2.net/10MB.zip
+  category: Independent speedtest
+  provider: Tele2
+  endpoint_type: independent_speedtest
+  expected_size_bytes: 10485760
+  max_bytes: 3000000
+  notes: Tele2 public speedtest file (capped at 3 MB per probe)
+  enabled: true
+- name: ovh_proof_10mb
+  url: https://proof.ovh.net/files/10Mb.dat
+  category: Cloud infrastructure
+  provider: OVH
+  endpoint_type: independent_speedtest
+  expected_size_bytes: 1250000
+  max_bytes: 3000000
+  notes: OVH public proof file (10 Mbit = 1.25 MB, bounded)
+  enabled: true
+- name: hetzner_nbg1_100mb
+  url: https://nbg1-speed.hetzner.com/100MB.bin
+  category: Cloud infrastructure
+  provider: Hetzner
+  endpoint_type: independent_speedtest
+  expected_size_bytes: 104857600
+  max_bytes: 3000000
+  notes: Hetzner Nuremberg public test file (capped at 3 MB / 15s)
+  enabled: true
+- name: aws_ip_ranges
+  url: https://ip-ranges.amazonaws.com/ip-ranges.json
+  category: Cloud infrastructure
+  provider: AWS
+  endpoint_type: general
+  notes: AWS public IP range JSON (~1-2 MB)
+  enabled: true
+- name: jsdelivr_threejs
+  url: https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js
+  category: CDN providers
+  provider: jsDelivr
+  endpoint_type: platform_asset
+  notes: jsDelivr CDN static JS bundle (~1.2 MB)
+  enabled: true
+- name: cdnjs_threejs
+  url: https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+  category: CDN providers
+  provider: Cloudflare
+  endpoint_type: platform_asset
+  notes: Cloudflare cdnjs static JS bundle (~600 KB)
+  enabled: true
+- name: debian_ls_lr
+  url: https://deb.debian.org/debian/ls-lR.gz
+  category: Software repositories
+  provider: Debian
+  endpoint_type: repository
+  max_bytes: 3000000
+  notes: Debian mirror directory index (~15 MB static gzip, capped at 3 MB)
+  enabled: true
+- name: pypi_simple_index
+  url: https://pypi.org/simple/
+  category: Software repositories
+  provider: Fastly
+  endpoint_type: repository
+  max_bytes: 3000000
+  notes: PyPI simple package index (multi-megabyte HTML, capped at 3 MB)
+  enabled: true
+- name: github_linux_tarball
+  url: https://github.com/torvalds/linux/archive/refs/tags/v6.11.tar.gz
+  category: Cloud storage
+  provider: GitHub
+  endpoint_type: repository
+  max_bytes: 3000000
+  notes: GitHub archive download (capped at 3 MB)
+  enabled: true
+- name: archive_org_home
+  url: https://archive.org/
+  category: Cloud storage
+  provider: Internet Archive
+  endpoint_type: general
+  notes: Internet Archive portal baseline
+  enabled: true
+- name: google_home
+  url: https://www.google.com/
+  category: Search engines
+  provider: Google
+  endpoint_type: general
+  notes: Baseline latency/routing check (small HTML payload; throughput may be INCONCLUSIVE)
+  enabled: true
+- name: bing_home
+  url: https://www.bing.com/
+  category: Search engines
+  provider: Microsoft
+  endpoint_type: general
+  notes: Baseline latency/routing check (small HTML payload; throughput may be INCONCLUSIVE)
+  enabled: true
+- name: youtube_home
+  url: https://www.youtube.com/
+  category: Video platforms
+  provider: Google
+  endpoint_type: general
+  notes: Platform landing page; replace or supplement with a public static asset if
+    needed
+  enabled: true
+- name: vimeo_home
+  url: https://vimeo.com/
+  category: Video platforms
+  provider: Vimeo
+  endpoint_type: general
+  notes: Platform landing page; baseline connectivity and routing check
+  enabled: true
+- name: wikipedia_home
+  url: https://www.wikipedia.org/
+  category: Educational platforms
+  provider: Wikimedia
+  endpoint_type: general
+  notes: Educational reference portal baseline
+  enabled: true
+- name: mit_ocw
+  url: https://ocw.mit.edu/
+  category: Educational platforms
+  provider: MIT
+  endpoint_type: general
+  notes: MIT OpenCourseWare public portal
+  enabled: true
+- name: rfc_editor_index
+  url: https://www.rfc-editor.org/rfc-index.txt
+  category: General websites
+  provider: IETF
+  endpoint_type: general
+  notes: IETF RFC text index (~1.5 MB plain text)
+  enabled: true
+- name: example_org
+  url: https://www.example.org/
+  category: General websites
+  provider: IANA
+  endpoint_type: general
+  notes: IANA reference site (small HTML control)
+  enabled: true
+sri_lanka_local_destinations:
+  group_name: Sri Lanka Local Destinations
+  categories:
+  - Government portals (.gov.lk)
+  - Universities (.ac.lk)
+  - Educational platforms (.edu.lk)
+  - Local organizations (.org.lk)
+  - Commercial websites (.com.lk)
+  - Local media
+  - Local hosting providers
+  - Local software and download repositories
+  seeds:
+  - domain: archives.gov.lk
+    category: Government portals (.gov.lk)
+    notes: Department of National Archives
+  - domain: botanicgardens.gov.lk
+    category: Government portals (.gov.lk)
+    notes: Department of National Botanic Gardens
+  - domain: legalaid.gov.lk
+    category: Government portals (.gov.lk)
+    notes: Legal Aid Commission of Sri Lanka
+  - domain: drp.gov.lk
+    category: Government portals (.gov.lk)
+    notes: Department for Registration of Persons
+  - domain: rticommission.lk
+    category: Local organizations (.org.lk)
+    notes: Right to Information Commission of Sri Lanka
+  - domain: mahaveli.gov.lk
+    category: Government portals (.gov.lk)
+    notes: Mahaweli Authority of Sri Lanka
+  - domain: police.lk
+    category: Government portals (.gov.lk)
+    notes: Sri Lanka Police official portal
+  - domain: ugc.ac.lk
+    category: Universities (.ac.lk)
+    notes: University Grants Commission Sri Lanka
+  - domain: pdn.ac.lk
+    category: Universities (.ac.lk)
+    notes: University of Peradeniya
+  - domain: jfn.ac.lk
+    category: Universities (.ac.lk)
+    notes: University of Jaffna
+  - domain: esn.ac.lk
+    category: Universities (.ac.lk)
+    notes: Eastern University, Sri Lanka
+  - domain: pgis.lk
+    category: Universities (.ac.lk)
+    notes: Postgraduate Institute of Science, University of Peradeniya
+  - domain: ncas.ac.lk
+    category: Universities (.ac.lk)
+    notes: National Centre for Advanced Studies
+  - domain: busl.ac.lk
+    category: Universities (.ac.lk)
+    notes: Buddhasravaka Bhiksu University of Sri Lanka
+  - domain: cse.lk
+    category: Commercial websites (.com.lk)
+    notes: Colombo Stock Exchange
+  - domain: donets.lk
+    category: Local organizations (.org.lk)
+    notes: LK Domain Registry / local network organization seed
+  - domain: dpeducation.lk
+    category: Educational platforms (.edu.lk)
+    notes: DP Education digital learning platform
+  - domain: e-thaksalawa.moe.gov.lk
+    category: Educational platforms (.edu.lk)
+    notes: Ministry of Education e-Thaksalawa learning portal
+  targets:
+  - name: lk_jfn_ac_lk
+    domain: jfn.ac.lk
+    url: https://www.jfn.ac.lk/wp-content/uploads/By-Law-on-Student-Discipline.pdf
+    category: Universities (.ac.lk)
+    provider: LEARN (Lanka Education and Research Network)
+    endpoint_type: sri_lanka_local_resource
+    catalog_group: Sri Lanka Local Destinations
+    enabled: true
+    expected_size_bytes: 4223397
+    max_bytes: 3000000
+    notes: Validated application/pdf (4223397 B); hosting=LK_ASN_DIRECT
+  - name: lk_ncas_ac_lk
+    domain: ncas.ac.lk
+    url: https://ncas.ac.lk/wp-content/uploads/2014/10/MASTER-PROCUREMENT-PLAN-2025-SIGNED.pdf
+    category: Universities (.ac.lk)
+    provider: SLT-Mobitel (Sri Lanka Telecom)
+    endpoint_type: sri_lanka_local_resource
+    catalog_group: Sri Lanka Local Destinations
+    enabled: true
+    expected_size_bytes: 2459316
+    max_bytes: 3000000
+    notes: Validated application/pdf (2459316 B); hosting=LK_ASN_DIRECT
+  - name: lk_busl_ac_lk
+    domain: busl.ac.lk
+    url: https://busl.ac.lk/wp-content/uploads/2026/09/Annual-Report-Accounts-BUSL.pdf
+    category: Universities (.ac.lk)
+    provider: AS-HOSTINGER - Hostinger Operations UAB, LT
+    endpoint_type: sri_lanka_local_resource
+    catalog_group: Sri Lanka Local Destinations
+    enabled: true
+    expected_size_bytes: 18847136
+    max_bytes: 3000000
+    notes: Validated application/pdf (18847136 B); hosting=FOREIGN_CLOUD_ASN
+international_destinations:
+  groups:
+  - International Cloud Infrastructure
+  - International CDN Infrastructure
+  - Software Repositories
+  - International Educational Platforms
+  - International General Platforms
+  candidates:
+  - name: aws_ip_ranges
+    domain: ip-ranges.amazonaws.com
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: AWS
+    candidate_url: https://ip-ranges.amazonaws.com/ip-ranges.json
+    resource_kind: discovered_static_resource
+    notes: AWS public IP ranges JSON (~1-2 MB)
+  - name: azure_download_static
+    domain: download.microsoft.com
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: Microsoft Azure
+    candidate_url: https://www.microsoft.com/en-us/download/details.aspx?id=56519
+    resource_kind: discovered_static_resource
+    notes: Microsoft Azure public download seed
+  - name: gcp_storage_golang
+    domain: storage.googleapis.com
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: Google Cloud
+    candidate_url: https://storage.googleapis.com/golang/go1.23.0.src.tar.gz
+    resource_kind: discovered_static_resource
+    notes: Google Cloud Storage public Go source tarball (bounded to 3 MB)
+  - name: hetzner_nbg1
+    domain: nbg1-speed.hetzner.com
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: Hetzner
+    candidate_url: https://nbg1-speed.hetzner.com/100MB.bin
+    resource_kind: curated_benchmark_endpoint
+    notes: Hetzner Nuremberg public test file (bounded to 3 MB)
+  - name: ovh_proof
+    domain: proof.ovh.net
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: OVH
+    candidate_url: https://proof.ovh.net/files/10Mb.dat
+    resource_kind: curated_benchmark_endpoint
+    notes: OVH public proof file (1.25 MB)
+  - name: digitalocean_sgp1
+    domain: speedtest-sgp1.digitalocean.com
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: DigitalOcean
+    candidate_url: https://speedtest-sgp1.digitalocean.com/10mb.test
+    resource_kind: curated_benchmark_endpoint
+    notes: DigitalOcean Singapore public test file (bounded to 3 MB)
+  - name: hostinger_portal
+    domain: www.hostinger.com
+    catalog_group: International Cloud Infrastructure
+    category: Cloud infrastructure
+    expected_provider: Hostinger
+    resource_kind: discovered_static_resource
+    notes: Hostinger public platform discovery seed
+  - name: cloudflare_speed_3mb
+    domain: speed.cloudflare.com
+    catalog_group: International CDN Infrastructure
+    category: CDN providers
+    expected_provider: Cloudflare
+    candidate_url: https://speed.cloudflare.com/__down?bytes=3000000
+    resource_kind: curated_benchmark_endpoint
+    notes: Cloudflare public measurement endpoint (3 MB)
+  - name: akamai_portal
+    domain: www.akamai.com
+    catalog_group: International CDN Infrastructure
+    category: CDN providers
+    expected_provider: Akamai
+    resource_kind: discovered_static_resource
+    notes: Akamai public portal resource discovery seed
+  - name: fastly_pypi
+    domain: pypi.org
+    catalog_group: International CDN Infrastructure
+    category: CDN providers
+    expected_provider: Fastly
+    candidate_url: https://pypi.org/simple/
+    resource_kind: discovered_static_resource
+    notes: Fastly-fronted PyPI simple index (bounded to 3 MB)
+  - name: bunny_cdn_portal
+    domain: bunny.net
+    catalog_group: International CDN Infrastructure
+    category: CDN providers
+    expected_provider: Bunny CDN
+    resource_kind: discovered_static_resource
+    notes: Bunny CDN public resource discovery seed
+  - name: cloudfront_awscli
+    domain: d1vvhvl2y92vvt.cloudfront.net
+    catalog_group: International CDN Infrastructure
+    category: CDN providers
+    expected_provider: Amazon CloudFront
+    candidate_url: https://awscli.amazonaws.com/AWSCLIV2.msi
+    resource_kind: discovered_static_resource
+    notes: Amazon CloudFront-backed AWS CLI MSI (bounded to 3 MB)
+  - name: debian_repo
+    domain: deb.debian.org
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: Debian
+    candidate_url: https://deb.debian.org/debian/ls-lR.gz
+    resource_kind: discovered_static_resource
+    notes: Debian archive directory index (bounded to 3 MB)
+  - name: ubuntu_repo
+    domain: archive.ubuntu.com
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: Ubuntu
+    candidate_url: https://archive.ubuntu.com/ubuntu/ls-lR.gz
+    resource_kind: discovered_static_resource
+    notes: Ubuntu archive directory index (bounded to 3 MB)
+  - name: fedora_repo
+    domain: dl.fedoraproject.org
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: Fedora
+    candidate_url: https://dl.fedoraproject.org/pub/DIRECTORY_SIZES.txt
+    resource_kind: discovered_static_resource
+    notes: Fedora public mirror directory size file
+  - name: arch_linux_repo
+    domain: geo.mirror.pkgbuild.com
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: Arch Linux
+    candidate_url: https://geo.mirror.pkgbuild.com/core/os/x86_64/core.files.tar.gz
+    resource_kind: discovered_static_resource
+    notes: Arch Linux core package database archive
+  - name: pypi_files
+    domain: files.pythonhosted.org
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: Fastly
+    candidate_url: https://files.pythonhosted.org/packages/py3/p/pandas/pandas-2.2.3-cp312-cp312-win_amd64.whl
+    resource_kind: discovered_static_resource
+    notes: PyPI hosted wheel package (bounded to 3 MB)
+  - name: npm_registry
+    domain: registry.npmjs.org
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: Cloudflare
+    candidate_url: https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz
+    resource_kind: discovered_static_resource
+    notes: npm public package tarball (bounded to 3 MB)
+  - name: github_releases
+    domain: github.com
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: GitHub
+    candidate_url: https://github.com/torvalds/linux/archive/refs/tags/v6.11.tar.gz
+    resource_kind: discovered_static_resource
+    notes: GitHub public archive download (bounded to 3 MB)
+  - name: gitlab_repo
+    domain: gitlab.com
+    catalog_group: Software Repositories
+    category: Software repositories
+    expected_provider: GitLab
+    candidate_url: https://gitlab.com/inkscape/inkscape/-/archive/master/inkscape-master.tar.gz
+    resource_kind: discovered_static_resource
+    notes: GitLab public repository archive (bounded to 3 MB)
+  - name: coursera_edu
+    domain: www.coursera.org
+    catalog_group: International Educational Platforms
+    category: Educational platforms
+    expected_provider: Coursera
+    resource_kind: discovered_static_resource
+    notes: Coursera public platform discovery seed
+  - name: edx_edu
+    domain: www.edx.org
+    catalog_group: International Educational Platforms
+    category: Educational platforms
+    expected_provider: edX
+    resource_kind: discovered_static_resource
+    notes: edX public platform discovery seed
+  - name: mit_ocw_edu
+    domain: ocw.mit.edu
+    catalog_group: International Educational Platforms
+    category: Educational platforms
+    expected_provider: MIT OpenCourseWare
+    resource_kind: discovered_static_resource
+    notes: MIT OCW public course resource discovery seed
+  - name: khan_academy_edu
+    domain: www.khanacademy.org
+    catalog_group: International Educational Platforms
+    category: Educational platforms
+    expected_provider: Khan Academy
+    resource_kind: discovered_static_resource
+    notes: Khan Academy public platform discovery seed
+  - name: python_org_downloads
+    domain: www.python.org
+    catalog_group: International General Platforms
+    category: Software repositories
+    expected_provider: Fastly
+    candidate_url: https://www.python.org/ftp/python/3.12.6/python-3.12.6-embed-amd64.zip
+    resource_kind: discovered_static_resource
+    notes: Python.org public Windows embeddable archive (bounded to 3 MB)
+  - name: tele2_archive
+    domain: speedtest.tele2.net
+    catalog_group: International General Platforms
+    category: Independent speedtest
+    expected_provider: Tele2
+    candidate_url: https://speedtest.tele2.net/10MB.zip
+    resource_kind: curated_benchmark_endpoint
+    notes: Tele2 public test archive (bounded to 3 MB)
+  - name: rfc_editor_archive
+    domain: www.rfc-editor.org
+    catalog_group: International General Platforms
+    category: General websites
+    expected_provider: IETF
+    candidate_url: https://www.rfc-editor.org/rfc-index.txt
+    resource_kind: discovered_static_resource
+    notes: IETF RFC text archive (~1.5 MB)
+  targets:
+  - name: intl_aws_ip_ranges
+    domain: ip-ranges.amazonaws.com
+    url: https://ip-ranges.amazonaws.com/ip-ranges.json
+    category: Cloud infrastructure
+    provider: Amazon CloudFront
+    endpoint_type: international_static_resource
+    catalog_group: International Cloud Infrastructure
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 2776612
+    max_bytes: 3000000
+    notes: Validated application/json (2776612 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
+  - name: intl_ovh_proof
+    domain: proof.ovh.net
+    url: https://proof.ovh.net/files/10Mb.dat
+    category: Cloud infrastructure
+    provider: OVH
+    endpoint_type: independent_speedtest
+    catalog_group: International Cloud Infrastructure
+    resource_kind: curated_benchmark_endpoint
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 10485760
+    max_bytes: 3000000
+    notes: Validated application/octet-stream (10485760 B); kind=curated_benchmark_endpoint;
+      reg_cc=GENERIC_TLD
+  - name: intl_cloudflare_speed_3mb
+    domain: speed.cloudflare.com
+    url: https://speed.cloudflare.com/__down?bytes=3000000
+    category: CDN providers
+    provider: Cloudflare
+    endpoint_type: independent_speedtest
+    catalog_group: International CDN Infrastructure
+    resource_kind: curated_benchmark_endpoint
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 3000000
+    max_bytes: 3000000
+    notes: Validated application/octet-stream (3000000 B); kind=curated_benchmark_endpoint;
+      reg_cc=GENERIC_TLD
+  - name: intl_cloudfront_awscli
+    domain: d1vvhvl2y92vvt.cloudfront.net
+    url: https://awscli.amazonaws.com/AWSCLIV2.msi
+    category: CDN providers
+    provider: Amazon CloudFront
+    endpoint_type: international_static_resource
+    catalog_group: International CDN Infrastructure
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 55869440
+    max_bytes: 3000000
+    notes: Validated binary/octet-stream (55869440 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
+  - name: intl_debian_repo
+    domain: deb.debian.org
+    url: https://deb.debian.org/debian/ls-lR.gz
+    category: Software repositories
+    provider: Fastly
+    endpoint_type: international_static_resource
+    catalog_group: Software Repositories
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 16492085
+    max_bytes: 3000000
+    notes: Validated application/x-gzip (16492085 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
+  - name: intl_ubuntu_repo
+    domain: archive.ubuntu.com
+    url: https://archive.ubuntu.com/ubuntu/ls-lR.gz
+    category: Software repositories
+    provider: CANONICAL-AS - Canonical Group Limited, GB
+    endpoint_type: international_static_resource
+    catalog_group: Software Repositories
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 40897189
+    max_bytes: 3000000
+    notes: Validated application/x-gzip (40897189 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
+  - name: intl_fedora_repo
+    domain: dl.fedoraproject.org
+    url: https://dl.fedoraproject.org/pub/DIRECTORY_SIZES.txt
+    category: Software repositories
+    provider: REDHAT-3 - Red Hat LLC, US
+    endpoint_type: international_static_resource
+    catalog_group: Software Repositories
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 15326322
+    max_bytes: 3000000
+    notes: Validated text/plain (15326322 B); kind=discovered_static_resource; reg_cc=GENERIC_TLD
+  - name: intl_arch_linux_repo
+    domain: geo.mirror.pkgbuild.com
+    url: https://geo.mirror.pkgbuild.com/core/os/x86_64/core.files.tar.gz
+    category: Software repositories
+    provider: MNI-AS-AP - Misaka Network, Inc., US
+    endpoint_type: international_static_resource
+    catalog_group: Software Repositories
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 1538390
+    max_bytes: 3000000
+    notes: Validated application/gzip (1538390 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
+  - name: intl_npm_registry
+    domain: registry.npmjs.org
+    url: https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz
+    category: Software repositories
+    provider: Cloudflare
+    endpoint_type: international_static_resource
+    catalog_group: Software Repositories
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 4174590
+    max_bytes: 3000000
+    notes: Validated application/octet-stream (4174590 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
+  - name: intl_python_org_downloads
+    domain: www.python.org
+    url: https://www.python.org/ftp/python/3.12.6/python-3.12.6-embed-amd64.zip
+    category: Software repositories
+    provider: Fastly
+    endpoint_type: international_static_resource
+    catalog_group: International General Platforms
+    resource_kind: discovered_static_resource
+    lifecycle_state: PROMOTED
+    enabled: true
+    expected_size_bytes: 11061146
+    max_bytes: 3000000
+    notes: Validated application/zip (11061146 B); kind=discovered_static_resource;
+      reg_cc=GENERIC_TLD
